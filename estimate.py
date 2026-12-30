@@ -16,4 +16,6 @@ def estimate_minutes(history: list[Delivery]) -> int:
     if not history:
         return DEFAULT_MINUTES
     recent = [item for item in history if item.age_minutes < WINDOW_MINUTES]
+    if not recent:
+        return DEFAULT_MINUTES
     return round(sum(item.duration_minutes for item in recent) / len(recent))
