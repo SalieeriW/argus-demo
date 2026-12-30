@@ -11,7 +11,7 @@ from time import monotonic, sleep
 from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
-from build import assemble
+from build import Source, assemble
 
 BIND = "127.0.0.1"
 STARTUP_SECONDS = 30
@@ -52,7 +52,11 @@ def verify(origin: str, revision: str, version: str) -> None:
     deadline = monotonic() + STARTUP_SECONDS
     while True:
         try:
-            require(f"{origin}/version", dict(commit=revision, version=version), revision)
+            require(
+                f"{origin}/version",
+                dict(commit=revision, runtime=revision, version=version),
+                revision,
+            )
             break
         except (URLError, ConnectionError):
             if monotonic() >= deadline:
@@ -75,10 +79,11 @@ def main() -> None:
     parser.add_argument("repository", type=Path)
     parser.add_argument("revision")
     args = parser.parse_args()
-    image = assemble(args.repository, args.revision, "delivery-estimator-test")
+    revision = Source(args.repository).resolve(args.revision)
+    image = assemble(args.repository, revision, "delivery-estimator-test")
     with serve(image) as origin:
-        verify(origin, args.revision, image.split(":")[-1])
-    print(f"Verified the container for {args.revision}")
+        verify(origin, revision, image.rsplit(":", 1)[-1])
+    print(f"Verified the container for {revision}")
 
 
 if __name__ == "__main__":

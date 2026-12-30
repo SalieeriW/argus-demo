@@ -10,8 +10,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/srv/.venv/bin:$PATH"
 COPY --from=dependencies /srv/.venv /srv/.venv
 WORKDIR /srv
 COPY --chmod=444 http_service.py api.py estimate.py identity.json ./
-ARG REVISION
-LABEL org.opencontainers.image.revision=$REVISION
 USER 10001:10001
 RUN python -c "import http_service"
 EXPOSE 8000
