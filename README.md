@@ -12,3 +12,13 @@ The endpoint returns a rounded estimate in minutes. If there are no observations
 it returns a default of 30 minutes. Invalid pairs return HTTP 400.
 
 Keep this exercise separate from main. Do not deploy it publicly.
+
+## The one-hour window
+
+A completed delivery contributes only when its age is below 60 minutes.
+When that leaves no eligible observations the endpoint returns the default
+of 30 minutes. Older deliveries never enter the average.
+
+Run `python3 verify.py PORT` against the port printed by `python3 api.py`.
+For a container built with the instrumented runtime, add `--revision COMMIT`
+with the full deployed commit to check every response.
