@@ -12,3 +12,19 @@ The endpoint returns a rounded estimate in minutes. If there are no observations
 it returns a default of 30 minutes. Invalid pairs return HTTP 400.
 
 Keep this exercise separate from main. Do not deploy it publicly.
+
+## Request contract
+
+Use `GET /eta` on the address printed at startup. The following requests use
+only local data. Replace `$ETA` with that full URL, including `/eta`.
+
+```sh
+curl --fail "$ETA?delivery=10,24&delivery=35,20"
+curl --fail "$ETA"
+curl --include "$ETA?delivery=12,0"
+```
+
+The first response is `{"minutes": 22}`. With no history the service returns
+`{"minutes": 30}`. A duration of zero is invalid, so the final request returns
+HTTP 400 with a JSON error. Keep the quotes around the URL so the shell
+sends both observations in one request.
