@@ -1,0 +1,2 @@
+gunicorn>=23
+opentelemetry-exporter-otlp-proto-http>=1.46.2
