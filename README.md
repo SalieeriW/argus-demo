@@ -28,3 +28,9 @@ The first response is `{"minutes": 22}`. With no history the service returns
 `{"minutes": 30}`. A duration of zero is invalid, so the final request returns
 HTTP 400 with a JSON error. Keep the quotes around the URL so the shell
 sends both observations in one request.
+
+## Input boundaries
+
+A delivery age may be zero. A duration must be positive. For example,
+`?delivery=0,27` returns 27 minutes. If one item is malformed, the entire
+request fails. Handle HTTP 400 before looking for the `minutes` field.
