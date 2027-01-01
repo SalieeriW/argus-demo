@@ -12,3 +12,16 @@ The endpoint returns a rounded estimate in minutes. If there are no observations
 it returns a default of 30 minutes. Invalid pairs return HTTP 400.
 
 Keep this exercise separate from main. Do not deploy it publicly.
+
+## Check the HTTP contract
+
+Run `python3 -m unittest test_contract` from the directory containing
+`api.py`. The test serves this checkout on an ephemeral loopback port,
+replays the recorded requests and compares both the status and JSON body.
+It shuts the server down after the run.
+
+`requests.jsonl` contains responses captured from the unchanged service
+at `da2a63280375`. Each record holds the request path, response status
+and JSON body. The cases cover a missing history, multiple observations,
+rounding, old observations, invalid input and an unknown route. Each line
+is a separate JSON record.
