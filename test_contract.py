@@ -1,6 +1,5 @@
 """Replay recorded requests against a fresh loopback instance of the ETA service."""
 
-import gzip
 import json
 import unittest
 from contextlib import closing
@@ -12,7 +11,7 @@ from wsgiref.simple_server import make_server
 from api import serve
 
 REQUEST_TIMEOUT_SECONDS = 5
-RECORDS = Path(__file__).with_name("requests.jsonl.gz")
+RECORDS = Path(__file__).with_name("requests.jsonl")
 
 
 class EstimateContract(unittest.TestCase):
@@ -27,7 +26,7 @@ class EstimateContract(unittest.TestCase):
                 worker.join()
 
     def replay(self, host, port):
-        with gzip.open(RECORDS, "rt", encoding="utf-8") as file:
+        with RECORDS.open("r", encoding="utf-8") as file:
             cases = [json.loads(line) for line in file]
         self.assertTrue(cases, "No recorded requests")
         for case in cases:

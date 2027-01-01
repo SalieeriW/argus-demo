@@ -20,8 +20,8 @@ Run `python3 -m unittest test_contract` from the directory containing
 replays the recorded requests and compares both the status and JSON body.
 It shuts the server down after the run.
 
-`requests.jsonl.gz` contains responses captured from the unchanged service
+`requests.jsonl` contains responses captured from the unchanged service
 at `da2a63280375`. Each record holds the request path, response status
 and JSON body. The cases cover a missing history, multiple observations,
-rounding, old observations, invalid input and an unknown route. To inspect
-the records run `gzip -dc requests.jsonl.gz`.
+rounding, old observations, invalid input and an unknown route. Each line
+is a separate JSON record.
